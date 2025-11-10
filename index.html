@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MiniHCS — About Page</title>
+  <meta name="description" content="MiniHCS — An informative website sharing fascinating facts and guides about animals, their breeds, and characteristics." />
+  <meta name="keywords" content="MiniHCS, animals, breeds, cows, roosters, animal facts, backlink" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="MiniHCS — About Page" />
+  <meta property="og:description" content="Explore MiniHCS, a site dedicated to animal facts, breeds, and nature’s wonders." />
+  <meta property="og:url" content="https://minihcs.com/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://minihcs.com/" />
+
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#94a3b8;--accent:#ffb86b}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',"Helvetica Neue",Arial; margin:0;background:linear-gradient(180deg,#021026 0%, #081226 100%);color:#e6eef8;min-height:100vh}
+    .container{max-width:900px;margin:30px auto;padding:24px}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffd6a5);display:flex;align-items:center;justify-content:center;color:#081226;font-weight:700;font-size:20px}
+    h1{margin:0 0 6px 0;font-size:24px}
+    p.lead{margin:0;color:var(--muted)}
+
+    .card{background:rgba(255,255,255,0.03);padding:18px;border-radius:12px;margin-top:18px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:10px 14px;border-radius:10px;color:inherit;text-decoration:none;cursor:pointer}
+    .btn.primary{background:var(--accent);color:#081226;border:none}
+    .meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:13px}
+    .backlink{word-break:break-all;background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;margin-top:12px}
+
+    footer{margin-top:20px;color:var(--muted);font-size:13px;text-align:center}
+
+    @media (min-width:700px){h1{font-size:28px}}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="logo">MH</div>
+      <div>
+        <h1>About MiniHCS</h1>
+        <p class="lead">MiniHCS is an educational and engaging website about animals, their breeds, and nature’s fascinating diversity. This page can serve as a backlink page for SEO or GitHub Pages usage.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>What is MiniHCS?</h2>
+      <p>MiniHCS is an informative website that shares well-researched articles about various animal species — from cows and cats to roosters and rare breeds. The site focuses on their behaviors, habitats, and importance to the environment. Whether you are a student, animal lover, or researcher, MiniHCS helps you explore the animal world in a fun and simple way.</p>
+
+      <div class="backlink" id="backlink">https://minihcs.com/</div>
+
+      <div class="actions">
+        <a class="btn primary" id="openBtn" href="https://minihcs.com/" target="_blank" rel="noopener">Visit MiniHCS</a>
+        <button class="btn" id="copyBtn">Copy Backlink</button>
+        <button class="btn" id="markdownBtn">Copy Markdown</button>
+        <button class="btn" id="htmlBtn">Copy HTML Link</button>
+        <button class="btn" id="downloadBtn">Download HTML</button>
+      </div>
+
+      <div class="meta">
+        <div>✅ SEO-friendly meta tags included</div>
+        <div>✅ Responsive single-file page</div>
+        <div>✅ Copy & download utilities</div>
+      </div>
+    </section>
+
+    <section class="card" style="direction:ltr;margin-top:16px">
+      <h3>How to Use (on GitHub)</h3>
+      <ol>
+        <li>Create a new repository (for example, <code>minihcs-backlink</code>).</li>
+        <li>Upload this file as <code>index.html</code> to your repository.</li>
+        <li>Enable GitHub Pages from your repository settings (branch: main or gh-pages).</li>
+        <li>Your backlink page will appear at <code>https://&lt;your-username&gt;.github.io/&lt;repo-name&gt;/</code>.</li>
+      </ol>
+    </section>
+
+    <footer>
+      This page is created for backlink and SEO support purposes for MiniHCS. You can customize the content or styling as you wish.
+    </footer>
+  </main>
+
+  <script>
+    // Copy and download functionality
+    const backlinkText = document.getElementById('backlink').innerText.trim();
+    const copyBtn = document.getElementById('copyBtn');
+    const markdownBtn = document.getElementById('markdownBtn');
+    const htmlBtn = document.getElementById('htmlBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    async function copyToClipboard(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        alert('Copied to clipboard!');
+      }catch(e){
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        alert('Copied to clipboard!');
+      }
+    }
+
+    copyBtn.addEventListener('click', ()=> copyToClipboard(backlinkText));
+    markdownBtn.addEventListener('click', ()=> copyToClipboard(`[MiniHCS](${backlinkText})`));
+    htmlBtn.addEventListener('click', ()=> copyToClipboard(`<a href=\"${backlinkText}\" target=\"_blank\" rel=\"noopener\">MiniHCS</a>`));
+
+    downloadBtn.addEventListener('click', ()=>{
+      const filename = 'index.html';
+      const content = `<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>MiniHCS</title>\n</head>\n<body>\n<p>Visit MiniHCS: <a href=\"${backlinkText}\" target=\"_blank\">${backlinkText}</a></p>\n</body>\n</html>`;
+      const blob = new Blob([content], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
